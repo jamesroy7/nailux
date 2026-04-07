@@ -1,0 +1,307 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Nailux</title>
+    <link rel="stylesheet" href="style.css">
+
+</head>
+<body>
+    <!-- TOP SOCIAL BAR -->
+<div id="top">
+    <ul>
+        <li><a href="https://www.facebook.com" target="_blank"><img src="images/facebook (2).png"></a></li>
+        <li><a href="https://www.instagram.com" target="_blank"><img src="images/instagram (2).png"></a></li>
+        <li><a href="https://www.messenger.com" target="_blank"><img src="images/messenger.png"></a></li>
+        <li><a href="https://www.threads.com" target="_blank"><img src="images/threads.png"></a></li>
+        <li><a href="https://www.x.com" target="_blank"><img src="images/twitter (2).png"></a></li>
+    </ul>
+</div>
+
+<!-- NAVBAR -->
+<header class="navbar">
+    <div class="logo">NaiLux</div>
+    
+    <input type="checkbox" id="menu-toggle">
+    <label for="menu-toggle" class="menu-icon">
+        <span class="navicon"></span>
+    </label>
+    
+    <nav class="nav-menu">
+        <a href="#home">Home</a>
+        <a href="#trends">Trends</a>
+        <a href="#services">Services</a>
+        <a href="#products">Products</a>
+        <a href="#about">About Us</a>
+    </nav>
+</header>
+
+<section class="hero" id="home">
+
+    <!-- Background Video -->
+    <video autoplay muted loop playsinline class="hero-video">
+        <source src="images/hero.mp4" type="video/mp4">
+    </video>
+
+    <!-- Content -->
+    <div class="hero-content">
+        <h1>Artistry at your fingertips.</h1>
+        <p>Minimalist extensions for the modern woman.</p>
+        <a href="#" class="btn">Book Your Set</a>
+    </div>
+
+</section>
+
+    <section class="gallery-section">
+        <h2>The Collection</h2>
+        <div class="gallery-grid">
+            <div class="gallery-item">
+                <img src="https://images.unsplash.com/photo-1632345031435-8727f6897d53?q=80&w=1000&auto=format&fit=crop" alt="Nude Almond Nails">
+                <p>Signature Nude</p>
+            </div>
+            <div class="gallery-item">
+                <img src="images/cloud.jpg" alt="Soft White Nails">
+                <p>Cloud White</p>
+            </div>
+            <div class="gallery-item">
+                <img src="https://images.unsplash.com/photo-1607779097040-26e80aa78e66?q=80&w=1000&auto=format&fit=crop" alt="Chrome Accents">
+                <p>Modern Chrome</p>
+            </div>
+        </div>
+    </section>
+    <!-- trends -->
+    <section id="trends" class="trends-section">
+    <h2 class="section-title">Trending Designs</h2>
+    
+    <div class="grid">
+        <div class="card">
+            <div class="img-container">
+                <img src="images/glossy.webp" alt="Glossy Nude">
+            </div>
+            <div class="card-content">
+                <h3>Glossy Nude</h3>
+                <p>Minimal, classy, and perfect for everyday elegance.</p>
+            </div>
+        </div>
+
+        <div class="card">
+            <div class="img-container">
+                <img src="images/pink.jpg" alt="Pink Chrome">
+            </div>
+            <div class="card-content">
+                <h3>Pink Chrome</h3>
+                <p>Soft metallic shine for a trendy modern look.</p>
+            </div>
+        </div>
+
+        <div class="card">
+            <div class="img-container">
+                <img src="images/art.webp" alt="Floral Art">
+            </div>
+            <div class="card-content">
+                <h3>Floral Art</h3>
+                <p>Hand-painted floral sets loved by customers.</p>
+            </div>
+        </div>
+    </div>
+
+    <div class="btn-wrapper">
+        <a href="gallery.html"><button class="aesthetic-btn">Explore Full Gallery</button></a>
+    </div>
+</section>
+
+<!-- services -->
+
+<section id="services" class="services-section">
+    <div class="services-header">
+        <span class="subtitle">Treatments</span>
+        <h2 class="section-title">Our Services</h2>
+    </div>
+
+    <div class="services-container">
+        <div class="service-item">
+            <div class="service-info">
+                <h3>Nail Extensions</h3>
+                <p>Sculpted acrylic or hard gel for length and strength.</p>
+            </div>
+            <div class="service-price">from PHP1000</div>
+        </div>
+
+        <div class="service-item">
+            <div class="service-info">
+                <h3>Gel Polish</h3>
+                <p>Long-lasting, high-shine color that stays perfect for weeks.</p>
+            </div>
+            <div class="service-price">PHP500</div>
+        </div>
+
+        <div class="service-item">
+            <div class="service-info">
+                <h3>Nail Art</h3>
+                <p>Hand-painted details, chrome, or minimalist accents.</p>
+            </div>
+            <div class="service-price">PHP1500</div>
+        </div>
+
+        <div class="service-item">
+            <div class="service-info">
+                <h3>Manicure</h3>
+                <p>Nail shaping, cuticle care, and a relaxing hand massage.</p>
+            </div>
+            <div class="service-price">PHP400</div>
+        </div>
+
+        <div class="service-item">
+            <div class="service-info">
+                <h3>Pedicure</h3>
+                <p>Rejuvenating soak, exfoliation, and perfect toe polish.</p>
+            </div>
+            <div class="service-price">PHP400</div>
+        </div>
+
+        <div class="service-item">
+            <div class="service-info">
+                <h3>Nail Repair</h3>
+                <p>Quick fix for chipped or broken extensions.</p>
+            </div>
+            <div class="service-price">PHP150/nail</div>
+        </div>
+    </div>
+</section>
+
+<!-- products -->
+
+<section id="products" class="products-section">
+    <div class="header-container">
+        <h2 class="section-title">The Essentials</h2>
+        <p class="section-subtitle">Professional grade tools for the perfect finish.</p>
+    </div>
+
+    <div class="product-grid">
+        <div class="product-card">
+            <div class="product-img-wrapper">
+                <span class="badge">New</span>
+                <img src="images/gel.webp" alt="Builder Gel">
+                <div class="overlay">
+                    <button class="view-btn">Add to Cart</button>
+                </div>
+            </div>
+            <div class="product-info">
+                <h3>Builder Gel</h3>
+                <p class="price">PHP400.00</p>
+                <p class="desc">Strong foundation gel for extensions.</p>
+            </div>
+        </div>
+
+        <div class="product-card">
+            <div class="product-img-wrapper">
+                <img src="images/kit.png" alt="Nail Kit">
+                <div class="overlay">
+                    <button class="view-btn">Add to Cart</button>
+                </div>
+            </div>
+            <div class="product-info">
+                <h3>Nail Kit</h3>
+                <p class="price">PHP500.00</p>
+                <p class="desc">Complete starter manicure kit.</p>
+            </div>
+        </div>
+
+        <div class="product-card">
+            <div class="product-img-wrapper">
+                <img src="images/set.jpg" alt="Polish Set">
+                <div class="overlay">
+                    <button class="view-btn">Add to Cart</button>
+                </div>
+            </div>
+            <div class="product-info">
+                <h3>Polish Set</h3>
+                <p class="price">PHP600.00</p>
+                <p class="desc">Trending colors collection.</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- about us -->
+ <!-- <section id="about" class="about-section">
+    <div class="about-container">
+        <div class="about-image">
+            <img src="images/salon.jpg" alt="About NailLux">
+            <div class="image-accent"></div> </div>
+
+        <div class="about-content">
+            <span class="subtitle">Our Story</span>
+            <h2 class="section-title">Redefining the Nail Experience</h2>
+            <div class="text-block">
+                <p>We are students of CIT Colleges, and this project is part of our academic requirements. As part of our coursework, we developed a beauty nail studio concept dedicated to delivering elegant and hygienic nail extension services. Our goal is to showcase our skills in detailed craftsmanship while promoting confidence and style through quality and creativity.</p>
+                <p>We follow modern nail trends and customer-first service to ensure every visit is relaxing and satisfying. At NailLux, your hands are our canvas.</p>
+            </div>
+            <div class="signature">With love, NailLux Team</div>
+        </div>
+    </div>
+</section> -->
+
+
+<section id="about" class="about-section">
+    <div class="about-container">
+        
+        <div class="about-gallery">
+            <div class="gallery-card" style="background-image: url('images/isa.jpeg');">
+                <div class="card-overlay"><div class="card-number">1</div></div>
+            </div>
+            <div class="gallery-card" style="background-image: url('images/dalawa.jpeg');">
+                <div class="card-overlay"><div class="card-number">2</div></div>
+            </div>
+            <div class="gallery-card" style="background-image: url('images/tatlo.jpeg');">
+                <div class="card-overlay"><div class="card-number">3</div></div>
+            </div>
+            <div class="gallery-card" style="background-image: url('images/zero.jpg');">
+                <div class="card-overlay"><div class="card-number">4</div></div>
+            </div>
+            <div class="gallery-card" style="background-image: url('images/apat.jpeg');">
+                <div class="card-overlay"><div class="card-number">5</div></div>
+            </div>
+        </div>
+
+        <div class="about-content">
+            <span class="subtitle">Our Story</span>
+            <h2 class="section-title">Redefining the Nail Experience</h2>
+            <div class="text-block">
+                <p>We are students of CIT Colleges, and this project is part of our academic requirements. We developed a beauty nail studio concept dedicated to delivering elegant and hygienic nail extension services.</p>
+                <p>Our goal is to showcase our skills in detailed craftsmanship while promoting confidence and style through quality and creativity.</p>
+            </div>
+            <div class="signature">With love, NailLux Team</div>
+        </div>
+
+    </div>
+</section>
+
+<!-- footer -->
+ <footer class="aesthetic-footer">
+    <div class="footer-container">
+        <div class="footer-brand">
+            <h2 class="footer-logo">NailLux</h2>
+            <p class="footer-tagline">Beauty in Every Detail</p>
+        </div>
+
+        <div class="footer-links">
+            <ul class="footer-socials">
+                <li><a href="https://www.facebook.com" target="_blank">Facebook</a></li>
+                <li><a href="https://www.instagram.com" target="_blank">Instagram</a></li>
+                <li><a href="https://www.messenger.com" target="_blank">Messenger</a></li>
+                <li><a href="https://www.threads.com" target="_blank">Threads</a></li>
+                <li><a href="https://www.x.com" target="_blank">X</a></li>
+            </ul>
+        </div>
+
+        <div class="footer-bottom">
+            <p>© 2026 NailLux Studio. All rights reserved.</p>
+        </div>
+    </div>
+</footer>
+
+    
+</body>
+</html>

@@ -1,0 +1,795 @@
+/* ===== RESET ===== */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+html {
+  scroll-behavior: smooth;
+}
+
+
+* {
+    margin:0;
+    padding:0;
+}
+body {
+    line-height:1.5;
+    font-family:'Poppins',sans-serif;
+}
+img {
+    display:block;
+    max-width:100%;
+}
+a {
+    text-decoration:none;
+    color:inherit;
+}
+ul, ol {
+    list-style:none;
+}
+
+
+/* ===== TOP SOCIAL BAR ===== */
+#top {
+    height: 30px;
+    width: 100%;
+    background-color: rgb(43, 42, 42);
+    display: flex;
+    align-items: center;
+    justify-content: flex-start;
+    padding-left: 12px;
+}
+#top ul {
+  display:flex;
+  gap:30px;
+}
+#top ul li img {
+  width:16px;
+  height:16px;
+  object-fit:contain;
+  transition:.2s;
+}
+#top ul li img:hover {
+  opacity:0.7;
+  transform:scale(1.1);
+}
+/* ===== NAVBAR ===== */
+
+.navbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 20px 8%;
+    background-color: #faf9f6;
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+}
+
+.logo {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.8rem;
+    letter-spacing: 4px;
+    text-transform: uppercase;
+}
+
+.nav-menu a {
+    text-decoration: none;
+    color: #333;
+    margin-left: 30px;
+    font-size: 0.9rem;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    transition: 0.3s;
+}
+
+#menu-toggle, .menu-icon { display: none; } /* Hide mobile elements on desktop */
+
+/* --- Mobile Styles (The Burger Transformation) --- */
+@media (max-width: 768px) {
+    .menu-icon {
+        display: block;
+        cursor: pointer;
+        padding: 10px;
+        z-index: 1002;
+    }
+
+    /* Creating the Burger Lines using a Span */
+    .navicon {
+        background: #333;
+        display: block;
+        height: 1px; /* Thin lines look more expensive */
+        width: 25px;
+        position: relative;
+        transition: background 0.2s ease-out;
+    }
+
+    .navicon:before, .navicon:after {
+        background: #333;
+        content: '';
+        display: block;
+        height: 100%;
+        width: 100%;
+        position: absolute;
+        transition: all 0.2s ease-out;
+    }
+
+    .navicon:before { top: 7px; }
+    .navicon:after { top: -7px; }
+
+    /* The Menu Overlay */
+    .nav-menu {
+        position: fixed;
+        background: #faf9f6;
+        top: 0;
+        right: 0;
+        width: 100%;
+        height: 100%;
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        align-items: center;
+        max-height: 0; /* Hidden by default */
+        overflow: hidden;
+        transition: max-height 0.5s ease-in-out;
+        z-index: 1001;
+    }
+
+    .nav-menu a {
+        margin: 20px 0;
+        font-size: 1.5rem; /* Larger links on mobile */
+        font-family: 'Cormorant Garamond', serif;
+    }
+
+    /* The "Magic": When checkbox is checked, show menu */
+    #menu-toggle:checked ~ .nav-menu {
+        max-height: 100vh;
+    }
+
+    /* Transform Burger to 'X' when open */
+    #menu-toggle:checked ~ .menu-icon .navicon {
+        background: transparent;
+    }
+
+    #menu-toggle:checked ~ .menu-icon .navicon:before {
+        transform: rotate(-45deg);
+        top: 0;
+    }
+
+    #menu-toggle:checked ~ .menu-icon .navicon:after {
+        transform: rotate(45deg);
+        top: 0;
+    }
+}
+/* Hero Section */
+/* Hero Section */
+.hero {
+    position: relative;
+    height: 80vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    overflow: hidden; /* important for video */
+}
+
+/* Background Video */
+.hero-video {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    min-width: 100%;
+    min-height: 100%;
+    transform: translate(-50%, -50%);
+    object-fit: cover;
+    z-index: -1;
+}
+
+/* Overlay (replaces gradient) */
+.hero::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: rgba(0,0,0,0.3); /* adjust opacity if needed */
+}
+
+/* Content */
+.hero-content {
+    position: relative;
+    z-index: 1;
+}
+
+.hero-content h1 {
+    font-size: 3rem;
+    letter-spacing: 2px;
+    font-weight: 300;
+    margin-bottom: 10px;
+    color: #fff;
+}
+
+.hero-content p {
+    font-size: 1.2rem;
+    color: #fff;
+    margin-bottom: 25px;
+}
+
+/* Button */
+.btn {
+    text-decoration: none;
+    padding: 12px 30px;
+    border: 1px solid #fff;
+    color: #fff;
+    transition: 0.3s;
+}
+
+.btn:hover {
+    background: #fff;
+    color: #000;
+}
+
+/* Gallery Section */
+.gallery-section {
+    padding: 80px 10%;
+    text-align: center;
+}
+
+.gallery-section h2 {
+    font-size: 2rem;
+    margin-bottom: 40px;
+    font-weight: 300;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+}
+
+.gallery-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 30px;
+}
+
+.gallery-item img {
+    width: 100%;
+    height: 400px;
+    object-fit: cover; /* Keeps images looking professional */
+    filter: grayscale(20%); /* Softens the colors */
+    transition: 0.5s;
+}
+
+.gallery-item img:hover {
+    filter: grayscale(0%);
+    transform: scale(1.02);
+}
+
+.gallery-item p {
+    margin-top: 15px;
+    font-size: 0.9rem;
+    letter-spacing: 1px;
+    color: #777;
+}
+
+/* trends */
+/* Section Styling */
+.trends-section {
+    padding: 100px 5%;
+    background-color: #faf9f6; /* Soft cream background */
+    text-align: center;
+}
+
+.section-title {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 2.5rem;
+    font-weight: 300;
+    letter-spacing: 4px;
+    margin-bottom: 60px;
+    text-transform: uppercase;
+}
+
+/* The Grid */
+.grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 40px;
+    max-width: 1200px;
+    margin: 0 auto;
+}
+
+/* The Cards */
+.card {
+    background: transparent;
+    transition: transform 0.4s ease;
+}
+
+.img-container {
+    overflow: hidden; /* Clips the image when it zooms */
+    border-radius: 4px; /* Optional: tiny rounding for softness */
+    aspect-ratio: 4 / 5; /* Makes all images consistent heights */
+}
+
+.card img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 0.8s cubic-bezier(0.25, 1, 0.5, 1);
+    filter: brightness(0.95);
+}
+
+.card:hover img {
+    transform: scale(1.1); /* Slow, luxury zoom */
+    filter: brightness(1);
+}
+
+/* Typography inside cards */
+.card-content h3 {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.6rem;
+    margin-top: 20px;
+    font-weight: 400;
+    color: #222;
+}
+
+.card-content p {
+    font-size: 0.95rem;
+    color: #777;
+    margin-top: 8px;
+    letter-spacing: 0.5px;
+    line-height: 1.6;
+}
+
+/* Button Styling */
+.btn-wrapper {
+    margin-top: 60px;
+}
+
+.aesthetic-btn {
+    background: transparent;
+    border: 1px solid #333;
+    padding: 15px 40px;
+    font-size: 0.9rem;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+.aesthetic-btn:hover {
+    background-color: #333;
+    color: #fff;
+}
+
+/* services */
+.services-section {
+    padding: 100px 10%;
+    background-color: #fff; /* Crisp white for the menu */
+    color: #2d2d2d;
+}
+
+.services-header {
+    text-align: center;
+    margin-bottom: 80px;
+}
+
+.subtitle {
+    display: block;
+    text-transform: uppercase;
+    letter-spacing: 5px;
+    font-size: 0.8rem;
+    color: #a5a5a5;
+    margin-bottom: 10px;
+}
+
+.services-container {
+    display: grid;
+    grid-template-columns: 1fr 1fr; /* Two columns for a "menu" feel */
+    column-gap: 80px;
+    row-gap: 40px;
+}
+
+.service-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-end;
+    border-bottom: 1px solid #eee; /* Light divider line */
+    padding-bottom: 15px;
+    transition: all 0.3s ease;
+}
+
+.service-item:hover {
+    border-bottom: 1px solid #333; /* Darkens when you look at it */
+    transform: translateY(-2px);
+}
+
+.service-info h3 {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.5rem;
+    font-weight: 400;
+    margin-bottom: 5px;
+}
+
+.service-info p {
+    font-size: 0.9rem;
+    color: #888;
+    font-style: italic;
+}
+
+.service-price {
+    font-family: 'Montserrat', sans-serif;
+    font-size: 0.9rem;
+    letter-spacing: 1px;
+    color: #444;
+}
+
+/* Responsive: Stack columns on mobile */
+@media (max-width: 768px) {
+    .services-container {
+        grid-template-columns: 1fr;
+    }
+}
+
+/* products */
+.products-section {
+    padding: 100px 8%;
+    background-color: #faf9f6;
+}
+
+.header-container {
+    text-align: center;
+    margin-bottom: 60px;
+}
+
+.section-subtitle {
+    font-style: italic;
+    color: #888;
+    margin-top: 10px;
+    font-size: 0.95rem;
+}
+
+.product-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 40px;
+}
+
+.product-card {
+    background: transparent;
+    text-align: left; /* Aligned left looks more modern for shop items */
+}
+
+/* Image Wrapper with soft shadow */
+.product-img-wrapper {
+    position: relative;
+    background-color: #f2f2f2; /* Light grey backdrop for product shots */
+    aspect-ratio: 1 / 1; /* Perfect square */
+    overflow: hidden;
+    margin-bottom: 20px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.product-img-wrapper img {
+    width: 80%; /* Shrink slightly to show background "shelf" */
+    height: auto;
+    transition: transform 0.6s ease;
+}
+
+/* Floating "Add to Cart" on Hover */
+.overlay {
+    position: absolute;
+    bottom: -50px; /* Hidden initially */
+    left: 0;
+    width: 100%;
+    background: rgba(255, 255, 255, 0.9);
+    padding: 15px;
+    text-align: center;
+    transition: bottom 0.3s ease;
+}
+
+.product-card:hover .overlay {
+    bottom: 0;
+}
+
+.product-card:hover img {
+    transform: scale(1.05);
+}
+
+/* Badge (Optional) */
+.badge {
+    position: absolute;
+    top: 15px;
+    left: 15px;
+    background: #333;
+    color: #fff;
+    padding: 5px 12px;
+    font-size: 0.7rem;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+}
+
+/* Product Text */
+.product-info h3 {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.4rem;
+    font-weight: 500;
+    margin-bottom: 5px;
+}
+
+.price {
+    font-size: 1rem;
+    color: #555;
+    margin-bottom: 8px;
+    font-weight: 600;
+}
+
+.desc {
+    font-size: 0.85rem;
+    color: #999;
+    line-height: 1.4;
+}
+
+.view-btn {
+    background: none;
+    border: none;
+    text-transform: uppercase;
+    font-size: 0.75rem;
+    letter-spacing: 1.5px;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+/* about us */
+/* .about-section {
+    padding: 120px 10%;
+    background-color: #fff;
+    overflow: hidden;
+}
+
+.about-container {
+    display: flex;
+    align-items: center;
+    gap: 80px;
+    max-width: 1200px;
+    margin: 0 auto;
+} */
+
+/* Image styling with a decorative accent */
+/* .about-image {
+    flex: 1;
+    position: relative;
+    padding: 20px;
+} */
+
+/* .about-image img {
+    width: 100%;
+    height: auto;
+    display: block;
+    position: relative;
+    z-index: 2;
+    filter: sepia(10%) contrast(1.05);
+} */
+
+/* The soft beige box behind the image */
+/* .image-accent {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 80%;
+    height: 90%;
+    background-color: #faf9f6;
+    z-index: 1;
+} */
+
+/* Content styling */
+/* .about-content {
+    flex: 1;
+    text-align: left;
+}
+
+.about-content .subtitle {
+    display: block;
+    text-transform: uppercase;
+    letter-spacing: 4px;
+    font-size: 0.8rem;
+    color: #a5a5a5;
+    margin-bottom: 15px;
+}
+
+.about-content .section-title {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 2.8rem;
+    line-height: 1.2;
+    margin-bottom: 30px;
+    color: #222;
+}
+
+.text-block p {
+    font-size: 1.05rem;
+    line-height: 1.8;
+    color: #666;
+    margin-bottom: 20px;
+}
+
+.signature {
+    margin-top: 40px;
+    font-family: 'Cormorant Garamond', serif;
+    font-style: italic;
+    font-size: 1.2rem;
+    color: #333;
+} */
+
+.about-container {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 40px;
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 100px 5%;
+}
+
+/* LEFT SIDE: The 5-Card Gallery */
+.about-gallery {
+    display: flex;
+    gap: 10px;
+    flex: 0 0 45%; /* Limits gallery to 45% width */
+    height: 400px;
+}
+
+.gallery-card {
+    flex: 1; /* All 5 cards share equal space at rest */
+    border-radius: 30px;
+    background-size: cover;
+    background-position: center;
+    position: relative;
+    overflow: hidden;
+    cursor: pointer;
+    /* Smooth transition for the "Slide" effect */
+    transition: flex 0.6s cubic-bezier(0.25, 1, 0.5, 1);
+}
+
+/* PURE CSS EXPANSION: On hover, the card grows and others shrink */
+.gallery-card:hover {
+    flex: 5;
+}
+
+/* RIGHT SIDE: The Text Content */
+.about-content {
+    flex: 0 0 50%;
+}
+
+/* Overlay & Number Styling */
+.card-overlay {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(transparent, rgba(0,0,0,0.4));
+    display: flex;
+    align-items: flex-end;
+    padding: 20px;
+}
+
+.card-number {
+    width: 35px;
+    height: 35px;
+    background: #fff;
+    color: #333;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 0.85rem;
+    font-weight: bold;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.15);
+}
+
+/* Optional: Make first card expanded by default if you want 
+   (only works until the user hovers over another) */
+.about-gallery:not(:hover) .gallery-card:first-child {
+    flex: 5;
+}
+
+/* Mobile Responsiveness */
+@media (max-width: 900px) {
+    .about-container {
+        flex-direction: column;
+        padding: 60px 5%;
+    }
+    .about-gallery {
+        width: 100%;
+        flex: 0 0 100%;
+        height: 300px;
+    }
+    .about-content {
+        width: 100%;
+        flex: 0 0 100%;
+        text-align: center;
+    }
+}
+
+/* Responsive for Mobile */
+@media (max-width: 968px) {
+    .about-container {
+        flex-direction: column;
+        gap: 50px;
+    }
+    
+    .about-content {
+        text-align: center;
+    }
+}
+
+/* footer */
+
+.aesthetic-footer {
+    background-color: #faf9f6; /* Matching the cream theme */
+    padding: 80px 10% 40px;
+    border-top: 1px solid #eee;
+    color: #333;
+}
+
+.footer-container {
+    max-width: 1200px;
+    margin: 0 auto;
+    text-align: center;
+}
+
+.footer-logo {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 2rem;
+    font-weight: 300;
+    letter-spacing: 5px;
+    text-transform: uppercase;
+    margin-bottom: 5px;
+}
+
+.footer-tagline {
+    font-size: 0.85rem;
+    letter-spacing: 2px;
+    color: #a5a5a5;
+    text-transform: uppercase;
+    margin-bottom: 40px;
+}
+
+/* Social Links styling - Text-based looks more high-end than colorful icons */
+.footer-socials {
+    list-style: none;
+    display: flex;
+    justify-content: center;
+    gap: 30px;
+    margin-bottom: 50px;
+}
+
+.footer-socials a {
+    text-decoration: none;
+    color: #666;
+    font-size: 0.8rem;
+    text-transform: uppercase;
+    letter-spacing: 1.5px;
+    transition: color 0.3s ease;
+}
+
+.footer-socials a:hover {
+    color: #000;
+}
+
+/* Icons styling (If you prefer using your images instead of text) */
+.footer-socials img {
+    width: 18px; /* Small and delicate */
+    height: auto;
+    filter: grayscale(100%) opacity(60%); /* Makes all icons look unified */
+    transition: 0.3s;
+}
+
+.footer-socials img:hover {
+    filter: grayscale(0%) opacity(100%);
+}
+
+.footer-bottom {
+    border-top: 1px solid #eee;
+    padding-top: 30px;
+}
+
+.footer-bottom p {
+    font-size: 0.75rem;
+    color: #bbb;
+    letter-spacing: 1px;
+}
